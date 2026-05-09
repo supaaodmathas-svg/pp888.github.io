@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PP | Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:#0b0f19;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:'';
+      position:fixed;
+      width:600px;
+      height:600px;
+      background:#3b82f633;
+      filter:blur(120px);
+      top:-200px;
+      right:-200px;
+      z-index:-1;
+    }
+
+    body::after{
+      content:'';
+      position:fixed;
+      width:500px;
+      height:500px;
+      background:#8b5cf633;
+      filter:blur(120px);
+      bottom:-200px;
+      left:-200px;
+      z-index:-1;
+    }
+
+    nav{
+      width:100%;
+      padding:20px 10%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      backdrop-filter:blur(10px);
+      background:rgba(11,15,25,0.6);
+      z-index:1000;
+      border-bottom:1px solid rgba(255,255,255,0.05);
+    }
+
+    nav h1{
+      font-size:24px;
+      font-weight:700;
+      letter-spacing:2px;
+    }
+
+    nav ul{
+      display:flex;
+      gap:30px;
+      list-style:none;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:#cbd5e1;
+      transition:.3s;
+      font-size:14px;
+    }
+
+    nav a:hover{
+      color:white;
+    }
+
+    section{
+      min-height:100vh;
+      padding:120px 10%;
+      display:flex;
+      align-items:center;
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:50px;
+      align-items:center;
+    }
+
+    .hero-text h2{
+      font-size:18px;
+      color:#60a5fa;
+      margin-bottom:10px;
+    }
+
+    .hero-text h1{
+      font-size:70px;
+      line-height:1;
+      margin-bottom:20px;
+    }
+
+    .hero-text p{
+      color:#94a3b8;
+      line-height:1.8;
+      margin-bottom:30px;
+      max-width:500px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:14px 28px;
+      background:linear-gradient(90deg,#3b82f6,#8b5cf6);
+      border-radius:12px;
+      color:white;
+      text-decoration:none;
+      font-weight:600;
+      transition:.3s;
+      box-shadow:0 10px 30px rgba(59,130,246,0.3);
+    }
+
+    .btn:hover{
+      transform:translateY(-4px);
+    }
+
+    .profile{
+      display:flex;
+      justify-content:center;
+    }
+
+    .profile-box{
+      width:350px;
+      height:350px;
+      border-radius:30px;
+      background:linear-gradient(145deg,#111827,#1e293b);
+      border:1px solid rgba(255,255,255,0.05);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      overflow:hidden;
+      animation:float 4s ease-in-out infinite;
+      box-shadow:0 20px 50px rgba(0,0,0,0.5);
+    }
+
+    .profile-box img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0px);
+      }
+      50%{
+        transform:translateY(-15px);
+      }
+      100%{
+        transform:translateY(0px);
+      }
+    }
+
+    .section-title{
+      font-size:40px;
+      margin-bottom:40px;
+    }
+
+    .about,
+    .skills,
+    .projects,
+    .experience{
+      flex-direction:column;
+      align-items:flex-start;
+    }
+
+    .card{
+      width:100%;
+      background:rgba(255,255,255,0.03);
+      border:1px solid rgba(255,255,255,0.05);
+      padding:30px;
+      border-radius:24px;
+      margin-bottom:25px;
+      transition:.4s;
+      backdrop-filter:blur(10px);
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+      border-color:#3b82f6;
+      box-shadow:0 20px 40px rgba(59,130,246,0.15);
+    }
+
+    .card h3{
+      margin-bottom:10px;
+      font-size:22px;
+    }
+
+    .card p{
+      color:#94a3b8;
+      line-height:1.8;
+    }
+
+    .skill-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:20px;
+      width:100%;
+    }
+
+    .skill{
+      padding:25px;
+      border-radius:20px;
+      background:#111827;
+      border:1px solid rgba(255,255,255,0.05);
+      text-align:center;
+      transition:.3s;
+    }
+
+    .skill:hover{
+      transform:scale(1.05);
+      background:#172033;
+    }
+
+    footer{
+      padding:40px;
+      text-align:center;
+      color:#64748b;
+      border-top:1px solid rgba(255,255,255,0.05);
+    }
+
+    .hidden{
+      opacity:0;
+      transform:translateY(40px);
+      transition:all 1s;
+    }
+
+    .show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    @media(max-width:900px){
+
+      .hero{
+        grid-template-columns:1fr;
+      }
+
+      .hero-text h1{
+        font-size:50px;
+      }
+
+      nav{
+        padding:20px 5%;
+      }
+
+      section{
+        padding:120px 5%;
+      }
+
+      nav ul{
+        gap:15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <h1>PP.</h1>
+
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+
+    <div class="hero-text hidden">
+      <h2>Business Analyst / Project Manager</h2>
+
+      <h1>
+        Mathas<br>
+        Supaaod
+      </h1>
+
+      <p>
+        Passionate about building digital products,
+        solving business problems, and managing projects
+        with modern technology and user-focused thinking.
+      </p>
+
+      <a href="#" class="btn">
+        Contact Me
+      </a>
+    </div>
+
+    <div class="profile hidden">
+      <div class="profile-box">
+
+        <!-- ใส่รูปตรงนี้ -->
+        <img src="ppeiei.png" alt="profile">
+
+      </div>
+    </div>
+
+  </section>
+
+  <section class="about" id="about">
+
+    <h2 class="section-title hidden">
+      About Me
+    </h2>
+
+    <div class="card hidden">
+      <h3>Hello, I'm PP 👋</h3>
+
+      <p>
+        I am interested in Business Analysis,
+        Project Management, and digital product development.
+        I enjoy working with teams, solving problems,
+        and creating meaningful user experiences through technology.
+      </p>
+    </div>
+
+  </section>
+
+  <section class="skills" id="skills">
+
+    <h2 class="section-title hidden">
+      Skills
+    </h2>
+
+    <div class="skill-grid">
+
+      <div class="skill hidden">Business Analysis</div>
+      <div class="skill hidden">Project Management</div>
+      <div class="skill hidden">UI/UX Thinking</div>
+      <div class="skill hidden">Agile / Scrum</div>
+      <div class="skill hidden">Communication</div>
+      <div class="skill hidden">Problem Solving</div>
+
+    </div>
+
+  </section>
+
+  <section class="projects" id="projects">
+
+    <h2 class="section-title hidden">
+      Projects
+    </h2>
+
+    <div class="card hidden">
+      <h3>Portfolio Website</h3>
+
+      <p>
+        Designed and developed a modern personal portfolio website
+        with responsive design and smooth animations.
+      </p>
+    </div>
+
+    <div class="card hidden">
+      <h3>Business Case Study</h3>
+
+      <p>
+        Analyzed business workflows and proposed digital solutions
+        to improve efficiency and user experience.
+      </p>
+    </div>
+
+  </section>
+
+  <section class="experience" id="experience">
+
+    <h2 class="section-title hidden">
+      Experience
+    </h2>
+
+    <div class="card hidden">
+      <h3>Future BA / PM</h3>
+
+      <p>
+        Currently developing skills in business analysis,
+        project planning, and digital product management
+        through self-learning and university projects.
+      </p>
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 PP Portfolio. All rights reserved.
+  </footer>
+
+  <script>
+
+    const hiddenElements = document.querySelectorAll('.hidden');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+        }
+
+      });
+    });
+
+    hiddenElements.forEach((el) => observer.observe(el));
+
+  </script>
+
+</body>
+</html>
